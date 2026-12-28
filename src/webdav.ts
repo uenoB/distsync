@@ -10,12 +10,11 @@ export class WebDAV {
 
   async get(filename: string): Promise<Buffer> {
     const r = await this.client.getFileContents(filename, { format: 'binary' })
-    if (Buffer.isBuffer(r)) return r
-    if (typeof r === 'string') return Buffer.from(r)
+    if (r instanceof Uint8Array) return Buffer.from(r)
     if (r instanceof ArrayBuffer) return Buffer.from(r)
+    if (typeof r === 'string') return Buffer.from(r)
     const d = r.data
-    if (Buffer.isBuffer(d)) return d
-    return typeof d === 'string' ? Buffer.from(d) : Buffer.from(d)
+    return d instanceof ArrayBuffer ? Buffer.from(d) : Buffer.from(d)
   }
 
   async put(data: Buffer, filename: string): Promise<void> {

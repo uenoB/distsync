@@ -13,7 +13,7 @@ export const mergeMap = <K, A extends readonly unknown[]>(
 ): Map<K, A[number]> => {
   const ret = new Map<K, A[number]>()
   for (const m of maps) {
-    for (const [k, v] of m) ret.set(k, v as A[number])
+    for (const [k, v] of m) ret.set(k, v)
   }
   return ret
 }
