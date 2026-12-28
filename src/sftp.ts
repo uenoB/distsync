@@ -1,5 +1,5 @@
 import * as path from 'node:path'
-import ssh2 from 'ssh2'
+import * as ssh2 from 'ssh2'
 
 const promise = async <X>(
   client: ssh2.Client,
